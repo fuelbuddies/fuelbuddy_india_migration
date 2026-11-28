@@ -1,4 +1,4 @@
-# FuelBuddy India
+# FuelBuddy India Migration
 
 Moves every Treis Solutions LLP transaction dated on/after 2025-09-29 to FuelBuddy Future Energy Private Limited, in batches
 of plain SQL updates (no document is re-saved or re-submitted).
@@ -7,7 +7,7 @@ of plain SQL updates (no document is re-saved or re-submitted).
 
 ```
 bench get-app <this repo>
-bench --site <site> install-app fuelbuddy_india
+bench --site <site> install-app fuelbuddy_india_migration
 ```
 
 ## Run (System Manager)
@@ -15,11 +15,11 @@ bench --site <site> install-app fuelbuddy_india
 From the browser console, dry run first, then the move:
 
 ```js
-frappe.call({method: "fuelbuddy_india.move_to_ffe.start", args: {dry_run: 1}, callback: r => console.log(r.message)})
-frappe.call({method: "fuelbuddy_india.move_to_ffe.start", args: {dry_run: 0, keep: 0, batch: 1000}, callback: r => console.log(r.message)})
+frappe.call({method: "fuelbuddy_india_migration.move_to_ffe.start", args: {dry_run: 1}, callback: r => console.log(r.message)})
+frappe.call({method: "fuelbuddy_india_migration.move_to_ffe.start", args: {dry_run: 0, keep: 0, batch: 1000}, callback: r => console.log(r.message)})
 ```
 
-Or `bench --site <site> execute fuelbuddy_india.move_to_ffe.run --kwargs "{'dry_run': 0, 'keep': 0}"`.
+Or `bench --site <site> execute fuelbuddy_india_migration.move_to_ffe.run --kwargs "{'dry_run': 0, 'keep': 0}"`.
 
 | Argument | Default | Meaning |
 |---|---|---|
@@ -33,7 +33,7 @@ Re-running is safe: it continues with whatever is still on Treis.
 ## Progress
 
 - Error Log list: `move_to_ffe running: <n> moved, <n> failed`, updated every 10 s; `move_to_ffe finished` holds the summary.
-- `frappe.call({method: "fuelbuddy_india.move_to_ffe.status", callback: r => console.log(r.message)})`
+- `frappe.call({method: "fuelbuddy_india_migration.move_to_ffe.status", callback: r => console.log(r.message)})`
 
 ## What moves
 

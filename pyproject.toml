@@ -1,5 +1,5 @@
 [project]
-name = "fuelbuddy_india"
+name = "fuelbuddy_india_migration"
 authors = [
     { name = "Fuelbuddy" }
 ]

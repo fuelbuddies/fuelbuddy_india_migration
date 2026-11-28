@@ -1,8 +1,8 @@
 # One-off move of every transaction dated on/after the cutoff from OLD to NEW: the DOCTYPES below first, then every other submittable
 # doctype with a company and a date (see doctypes(); DENY never moves). Set-based: per batch of documents, one UPDATE
 # per table and company-specific field (header, child rows, GL / payment / stock ledgers, batch bundles), then one commit.
-#   bench --site <site> execute fuelbuddy_india.move_to_ffe.run --kwargs "{'dry_run': 0}"
-#   or POST /api/method/fuelbuddy_india.move_to_ffe.start {"dry_run": 0} (System Manager; runs on the long queue)
+#   bench --site <site> execute fuelbuddy_india_migration.move_to_ffe.run --kwargs "{'dry_run': 0}"
+#   or POST /api/method/fuelbuddy_india_migration.move_to_ffe.start {"dry_run": 0} (System Manager; runs on the long queue)
 # Progress: Error Log "move_to_ffe started" (updated after every batch). Result: Error Log "move_to_ffe finished".
 import json
 import time
@@ -76,7 +76,7 @@ def start(dry_run=1, batch=200, keep=1, extra=None, old=OLD, new=NEW, cutoff=CUT
 	"""Queue the move on the long queue. dry_run=1 only counts. keep=0 also moves what the earlier script kept in OLD."""
 	frappe.only_for("System Manager")
 	args = clean_args(dry_run, batch, keep, extra, old, new, cutoff, stock_account)
-	job = frappe.enqueue("fuelbuddy_india.move_to_ffe.run", queue="long", timeout=24 * 3600, job_id="move_to_ffe", deduplicate=True, **args)
+	job = frappe.enqueue("fuelbuddy_india_migration.move_to_ffe.run", queue="long", timeout=24 * 3600, job_id="move_to_ffe", deduplicate=True, **args)
 	return {"queued": bool(job), **args}
 
 
